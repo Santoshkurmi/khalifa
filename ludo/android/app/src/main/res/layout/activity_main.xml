@@ -1,0 +1,166 @@
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true">
+
+    <WebView
+        android:id="@+id/board"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#151733"
+        android:contentDescription="@string/board"
+        android:overScrollMode="never"
+        android:scrollbars="none" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="10dp"
+        android:paddingTop="12dp">
+
+        <ImageView
+            android:id="@+id/logo"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:contentDescription="@null"
+            android:src="@drawable/ic_ludo" />
+
+        <ImageButton
+            android:id="@+id/back"
+            style="@style/Tool"
+            android:contentDescription="@string/back"
+            android:src="@drawable/ic_back"
+            android:visibility="gone" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:fontFamily="sans-serif-black"
+            android:letterSpacing="-0.04"
+            android:text="@string/title"
+            android:textColor="#FFFEF8"
+            android:textSize="26sp" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:layout_weight="1"
+            android:fontFamily="sans-serif-black"
+            android:text="@string/dimension"
+            android:textColor="#FFDA6C"
+            android:textSize="19sp"
+            android:translationY="-4dp" />
+
+        <ImageButton
+            android:id="@+id/light"
+            style="@style/Tool"
+            android:layout_marginEnd="8dp"
+            android:contentDescription="@string/night"
+            android:src="@drawable/ic_moon" />
+
+        <ImageButton
+            android:id="@+id/sound"
+            style="@style/Tool"
+            android:contentDescription="@string/mute"
+            android:src="@drawable/ic_sound" />
+
+        <ImageButton
+            android:id="@+id/menu"
+            style="@style/Tool"
+            android:layout_marginStart="6dp"
+            android:contentDescription="@string/menu"
+            android:src="@drawable/ic_more" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:paddingHorizontal="12dp"
+        android:paddingBottom="18dp">
+
+        <TextView
+            android:id="@+id/hint"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:gravity="center"
+            android:shadowColor="#D6101126"
+            android:shadowDy="1"
+            android:shadowRadius="5"
+            android:text="@string/loading"
+            android:textColor="#FFFFFF"
+            android:textSize="15sp" />
+
+        <LinearLayout
+            android:id="@+id/home"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:visibility="invisible">
+
+            <Button
+                android:id="@+id/open"
+                style="@style/Action"
+                android:layout_width="match_parent"
+                android:text="@string/host" />
+
+            <LinearLayout
+                android:id="@+id/options"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp">
+
+                <Button android:id="@+id/join" style="@style/Option" android:text="@string/join" />
+
+                <Button
+                    android:id="@+id/local"
+                    style="@style/Option"
+                    android:layout_marginStart="10dp"
+                    android:text="@string/local_game" />
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/saved"
+                style="@style/Option"
+                android:layout_width="match_parent"
+                android:layout_marginTop="8dp"
+                android:text="@string/saved"
+                android:visibility="gone" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/controls"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:visibility="gone">
+
+            <ImageButton
+                android:id="@+id/reset"
+                style="@style/Tool"
+                android:contentDescription="@string/reset"
+                android:src="@drawable/ic_reset" />
+
+            <Button
+                android:id="@+id/roll"
+                style="@style/Action"
+                android:layout_marginHorizontal="12dp"
+                android:drawableStart="@drawable/ic_die"
+                android:drawablePadding="9dp"
+                android:text="@string/roll" />
+
+            <ImageButton
+                android:id="@+id/camera"
+                style="@style/Tool"
+                android:contentDescription="@string/top"
+                android:src="@drawable/ic_grid" />
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

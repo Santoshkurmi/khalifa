@@ -2,6 +2,8 @@
 
 A 3D Ludo you play with friends on the same Wi-Fi, from phones or laptops. The pieces are cute characters, you drag them around with the mouse or your finger, and there's a garden scene with a cozy night mode.
 
+For an APK that lets one phone host, see the [Android app](android/README.md). It supports offline play and recovery from each participating phone’s saved game.
+
 ## Run
 
 ```bash

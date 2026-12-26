@@ -61,9 +61,12 @@ function deckTexture() {
   return t;
 }
 
-export function buildScenery(scene) {
-  const updaters = [];
+const DAY = { top: '#2f86e8', mid: '#a9d6ff', bottom: '#fbe8cc', fog: '#b9dcff', cloud: '#ffffff' };
+const NIGHT = { top: '#070b24', mid: '#1b2552', bottom: '#2a2140', fog: '#121833', cloud: '#3b4370' };
+const lerpC = (a, b, k) => new THREE.Color(a).lerp(new THREE.Color(b), k);
 
+// Keep the sky, deck and day/night transition common to both renderers.
+export function buildScenery(scene, decorate = animatedGarden) {
   // sky dome with a soft gradient
   const sky = new THREE.Mesh(
     new THREE.SphereGeometry(160, 32, 16),
@@ -107,6 +110,20 @@ export function buildScenery(scene) {
   deck.receiveShadow = true;
   scene.add(deck);
 
+  const garden = decorate(scene, GROUND_Y);
+  function setNight(k) {
+    const u = sky.material.uniforms;
+    u.top.value.copy(lerpC(DAY.top, NIGHT.top, k));
+    u.mid.value.copy(lerpC(DAY.mid, NIGHT.mid, k));
+    u.bottom.value.copy(lerpC(DAY.bottom, NIGHT.bottom, k));
+    scene.fog.color.copy(lerpC(DAY.fog, NIGHT.fog, k));
+    garden.setNight(k);
+  }
+  return { setNight, update: garden.update };
+}
+
+function animatedGarden(scene) {
+  const updaters = [];
   // distant rolling hills
   const hillMat = new THREE.MeshStandardMaterial({ color: '#7cc36a', roughness: 1, flatShading: true });
   for (let i = 0; i < 14; i++) {
@@ -430,16 +447,8 @@ export function buildScenery(scene) {
     lanternLights.forEach((l, i) => { l.intensity = night * (11 + Math.sin(time * 7 + i * 2) * 0.8); });
   });
 
-  const DAY = { top: '#2f86e8', mid: '#a9d6ff', bottom: '#fbe8cc', fog: '#b9dcff', cloud: '#ffffff' };
-  const NIGHT = { top: '#070b24', mid: '#1b2552', bottom: '#2a2140', fog: '#121833', cloud: '#3b4370' };
-  const lerpC = (a, b, k) => new THREE.Color(a).lerp(new THREE.Color(b), k);
   function setNight(k) {
     night = k;
-    const u = sky.material.uniforms;
-    u.top.value.copy(lerpC(DAY.top, NIGHT.top, k));
-    u.mid.value.copy(lerpC(DAY.mid, NIGHT.mid, k));
-    u.bottom.value.copy(lerpC(DAY.bottom, NIGHT.bottom, k));
-    scene.fog.color.copy(lerpC(DAY.fog, NIGHT.fog, k));
     cloudMat.color.copy(lerpC(DAY.cloud, NIGHT.cloud, k));
     cloudMat.emissiveIntensity = 0.25 * (1 - k);
     stars.material.opacity = k;

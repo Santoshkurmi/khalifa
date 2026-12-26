@@ -130,7 +130,7 @@ function starShape(outer = 0.3, inner = 0.13) {
 
 // ------------------------------------------------------------------ main class
 export class LudoBoard {
-  constructor(container, handlers = {}) {
+  constructor(container, handlers = {}, { garden } = {}) {
     this.container = container;
     this.h = handlers;
     this.tweens = [];
@@ -162,7 +162,7 @@ export class LudoBoard {
       minDistance: 7, maxDistance: 42, minPolarAngle: 0.05, maxPolarAngle: 1.32, rotateSpeed: 0.7,
     });
 
-    this.scenery = buildScenery(scene);
+    this.scenery = buildScenery(scene, garden);
     this.buildLights();
     this.buildBoard();
     this.buildPieces();
@@ -1088,7 +1088,7 @@ export class LudoBoard {
 
     this.gem.rotation.y += dt * 1.1;
     this.gem.position.y = 1.15 + Math.sin(t * 1.6) * 0.1;
-    this.scenery.update(t);
+    this.scenery.update?.(t);
 
     // particles
     const P = this.pPos, V = this.pVel, Lf = this.pLife;

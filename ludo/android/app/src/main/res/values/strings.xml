@@ -1,0 +1,28 @@
+<resources>
+    <string name="app_name">Ludo 3D</string>
+    <string name="connecting">Connecting…</string>
+    <string name="disconnected">Disconnected</string>
+    <string name="saving">Saving on every phone…</string>
+    <string name="room_address">%1$s   ·   %2$s</string>
+    <string name="title">Ludo</string>
+    <string name="dimension">3D</string>
+    <string name="board">3D Ludo garden. Tap a character to say hello.</string>
+    <string name="loading">Opening the garden…</string>
+    <string name="host">Host game</string>
+    <string name="join">Join Wi-Fi</string>
+    <string name="local_game">Play offline</string>
+    <string name="saved">Saved games</string>
+    <string name="menu">Game menu</string>
+    <string name="failed">Couldn’t load the 3D board. Check Android System WebView and try again.</string>
+    <string name="retry">Try again</string>
+    <string name="hint">Drag to rotate  ·  Pinch to zoom</string>
+    <string name="roll">Roll dice</string>
+    <string name="night">Switch to night</string>
+    <string name="day">Switch to day</string>
+    <string name="mute">Mute sounds</string>
+    <string name="unmute">Enable sounds</string>
+    <string name="back">Back to start</string>
+    <string name="reset">Reset camera</string>
+    <string name="top">View from above</string>
+    <string name="angle">View at an angle</string>
+</resources>

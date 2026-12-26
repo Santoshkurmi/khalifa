@@ -1,0 +1,61 @@
+plugins {
+    id 'com.android.application' version '8.11.1'
+}
+
+android {
+    namespace = 'com.khalifa.ludo'
+    compileSdk = 36
+
+    defaultConfig {
+        applicationId = 'com.khalifa.ludo'
+        minSdk = 26
+        targetSdk = 36
+        versionCode = 3
+        versionName = '1.2'
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+}
+
+// The APK uses the same models and renderer as ludo/public, offline.
+def lock = new groovy.json.JsonSlurper().parse(rootProject.file('../package-lock.json'))
+def three = lock.packages['node_modules/three']
+configurations { threeJs }
+dependencies {
+    implementation 'com.google.code.gson:gson:2.11.0'
+    implementation 'org.java-websocket:Java-WebSocket:1.5.7'
+    implementation 'com.google.zxing:core:3.5.3'
+    runtimeOnly 'org.slf4j:slf4j-nop:2.0.16'
+    testImplementation 'junit:junit:4.13.2'
+    threeJs "npm:three:${three.version}@tgz"
+}
+
+def threeArchive = configurations.threeJs.elements.map { files ->
+    def archive = files.first().asFile
+    def sha = java.security.MessageDigest.getInstance('SHA-512').digest(archive.bytes)
+    if ("sha512-${sha.encodeBase64()}" != three.integrity) {
+        throw new GradleException('Three.js archive does not match ludo/package-lock.json')
+    }
+    archive
+}
+
+def boardAssets = layout.buildDirectory.dir('generated/board')
+def prepareBoard = tasks.register('prepareBoard', Sync) {
+    into boardAssets
+    from('../../public/js') {
+        include 'board3d.js', 'buddies.js', 'geometry.js', 'scenery.js', 'sfx.js'
+        into 'js'
+    }
+    from(tarTree(threeArchive)) {
+        include 'package/LICENSE', 'package/build/three.module.js',
+                'package/examples/jsm/controls/OrbitControls.js',
+                'package/examples/jsm/geometries/RoundedBoxGeometry.js',
+                'package/examples/jsm/environments/RoomEnvironment.js'
+        includeEmptyDirs = false
+    }
+}
+android.sourceSets.main.assets.srcDir boardAssets
+tasks.named('preBuild') { dependsOn prepareBoard }

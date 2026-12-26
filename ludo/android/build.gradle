@@ -1,0 +1,17 @@
+// On the phone, ask Android's package installer to open the APK. No USB debugging required.
+def prefix = System.getenv('PREFIX')
+if (prefix && new File(prefix, 'bin/termux-open').canExecute()) {
+    tasks.register('install', Exec) {
+        group = 'install'
+        description = 'Build the debug APK and open Android’s package installer.'
+        dependsOn ':app:assembleDebug'
+        commandLine "${prefix}/bin/termux-open", '--content-type', 'application/vnd.android.package-archive',
+                file('app/build/outputs/apk/debug/app-debug.apk')
+    }
+} else {
+    tasks.register('install') {
+        group = 'install'
+        description = 'Install the debug APK on a connected Android device.'
+        dependsOn ':app:installDebug'
+    }
+}
